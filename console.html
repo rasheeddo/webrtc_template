@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="images/attraclab.png">
+    <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- For main webrtc connection -->
+    <script src="js/answer.js" defer></script>
+    <script src="js/main_answer.js" defer></script>
+
+    <!-- For control and status -->
+    <script src="js/control_input.js" defer></script>
+    <script src="js/robot_status.js" defer></script>
+
+    <!-- For Nipple Joystick -->
+    <script src="js/nipple.js" defer></script>
+    <script src="js/joystick.js" defer></script>
+
+    <title>Remote Web Console</title>
+
+
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ********************* -->
+        <!-- Robot Video Streaming -->
+        <!-- ********************* -->
+        <div class="video_container">
+            <video id="robot-video" muted autoplay playsinline></video>
+        </div>
+
+        <!-- ***************** -->
+        <!-- Robot Data Status -->
+        <!-- ***************** -->
+        <div class="robot_status_container">
+            <div class="robot_status_content">
+
+                <!-- Float status -->
+                <div class="float_data_label">
+                    Float Data : 
+                </div>
+                <div class="float_data_value">
+                    <span id="float_data_value">0.0</span>
+                </div>
+
+                <!-- Integer status -->
+                <div class="int_data_label">
+                    Integer Data :
+                </div>
+                <div class="int_data_value">
+                    <span id="int_data_value">0</span>
+                </div>
+
+                <!-- String status -->
+                <div class="string_data_label">
+                    String Data :
+                </div>
+                <div class="string_data_value">
+                    <span id="string_data_value">Manual</span>
+                </div>
+
+                <!-- Bool status -->
+                <div class="bool_data_label">
+                    Bool Data :
+                </div>
+                <div class="bool_data_value">
+                    <span id="bool_data_value">true</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ******************* -->
+        <!-- Robot Control Input -->
+        <!-- ******************* -->
+        <div class="input_container">
+            <div class="input_content">
+                
+                <!-- Number -->
+                <div class="number_input_label">
+                    Input Number :
+                </div>
+                <div class="number_input_value">
+                    <input type="number" id="number_input" placeholder="0.0" min="0.0" max="100.0" value="0.0"/>
+                </div>
+
+                <!-- Button -->
+                <div class="button_input_label">
+                    Input Button :
+                </div>
+                <div class="button_input_value">
+                    <button type="button" id="button_input_value" onmousedown="button_input_press()" title="button input" >
+                        Button
+                    </button>
+                </div>
+
+                <!-- Slider -->
+                <div class="slider_input_label">
+                    Input Slider : &nbsp
+                    <span id="slider_value">1500</span>
+                </div>
+                
+                <div class="slider_input_value">
+                    1000&nbsp
+                    <input type="range" min="1000" max="2000" value="1500" step="4" id="slider_input">
+                    &nbsp2000
+                </div>
+
+            </div>
+        </div>
+
+        <!-- *************** -->
+        <!-- Nipple Joystick -->
+        <!-- *************** -->
+        <div class="joystick_container">
+            <div class="joystick_content" id="nipple_joystick">
+                
+            </div>
+        </div>
+
+    </div>
+    
+    
+</body>
+</html>

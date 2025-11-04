@@ -1,0 +1,448 @@
+body {
+    margin: 0;
+}
+.container {
+    width: 1280px; /*1500px; 98vw */ 
+    height: 720px; /*800px; 98vh;*/ 
+
+    font-family: 'Quicksand', sans-serif;
+    font-weight: bold;
+    font-size: 20px;
+
+    display: grid;
+
+    /* Our page grid layout, in this case is 2x2 (4 small windows) */
+    grid-template-columns: 640px 640px; 
+    grid-template-rows: 360px 360px; 
+
+    /*Put some gaps between cells*/
+    gap: 5px;
+    padding: 1px;
+    box-sizing: border-box;
+    
+}
+.container div {
+    /* border: 1px solid #000000; */
+}
+
+/* ============================ */
+/* ========= Video ============ */
+/* ============================ */
+.video_container {
+
+    grid-column-start: 1;
+    grid-column-end: 2;
+    grid-row-start: 1;
+    grid-row-end: 2;
+
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+
+    border: 1px solid #000000;
+
+}
+#robot-video {
+    width: 100%;
+    height: 100%;
+}
+/* =========================== */
+/* ====== Robot Status ======= */
+/* =========================== */
+.robot_status_container {
+    grid-column-start: 2;
+    grid-column-end: -1;
+    grid-row-start: 1;
+    grid-row-end: 2;
+    border: 1px solid #000000;
+}
+.robot_status_container div {
+    padding: 1px;
+    gap: 1px;
+    /* border: 1px solid #000000;  */
+    text-align: center;
+    align-items: center;
+}
+.robot_status_content {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr 1fr; 
+    box-sizing: border-box;
+}
+.float_data_label {
+
+    width: 100%;
+    height: 100%;
+    min-width: 10%;
+    min-height: 10%;
+
+    grid-column-start: 1;
+    grid-column-end: 2;
+    grid-row-start: 1;
+    grid-row-end: 2;
+
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    vertical-align: middle;
+    align-items: center;
+
+    background-color: #d8d8d8;
+
+}
+.float_data_value {
+
+    width: 100%;
+    height: 100%;
+    min-width: 10%;
+    min-height: 10%;
+
+    grid-column-start: 2;
+    grid-column-end: -1;
+    grid-row-start: 1;
+    grid-row-end: 2;
+
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    vertical-align: middle;
+    align-items: center;
+
+}
+.int_data_label {
+
+    width: 100%;
+    height: 100%;
+    min-width: 10%;
+    min-height: 10%;
+
+    grid-column-start: 1;
+    grid-column-end: 2;
+    grid-row-start: 2;
+    grid-row-end: 3;
+
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    vertical-align: middle;
+    align-items: center;
+
+    background-color: #d8d8d8;
+}
+.int_data_value {
+
+    width: 100%;
+    height: 100%;
+    min-width: 10%;
+    min-height: 10%;
+
+    grid-column-start: 2;
+    grid-column-end: -1;
+    grid-row-start: 2;
+    grid-row-end: 3;
+
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    vertical-align: middle;
+    align-items: center;
+
+}
+.string_data_label {
+
+    width: 100%;
+    height: 100%;
+    min-width: 10%;
+    min-height: 10%;
+
+    grid-column-start: 1;
+    grid-column-end: 2;
+    grid-row-start: 3;
+    grid-row-end: 4;
+
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    vertical-align: middle;
+    align-items: center;
+
+    background-color: #d8d8d8;
+}
+.string_data_value {
+
+    width: 100%;
+    height: 100%;
+    min-width: 10%;
+    min-height: 10%;
+
+    grid-column-start: 2;
+    grid-column-end: -1;
+    grid-row-start: 3;
+    grid-row-end: 4;
+
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    vertical-align: middle;
+    align-items: center;
+
+}
+.bool_data_label {
+
+    width: 100%;
+    height: 100%;
+    min-width: 10%;
+    min-height: 10%;
+
+    grid-column-start: 1;
+    grid-column-end: 2;
+    grid-row-start: 4;
+    grid-row-end: -1;
+
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    vertical-align: middle;
+    align-items: center;
+
+    background-color: #d8d8d8;
+}
+.bool_data_value {
+
+    width: 100%;
+    height: 100%;
+    min-width: 10%;
+    min-height: 10%;
+
+    grid-column-start: 2;
+    grid-column-end: -1;
+    grid-row-start: 4;
+    grid-row-end: -1;
+
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    vertical-align: middle;
+    align-items: center;
+
+}
+
+/* =========================== */
+/* === Robot Control Input === */
+/* =========================== */
+.input_container {
+    grid-column-start: 1;
+    grid-column-end: 2;
+    grid-row-start: 2;
+    grid-row-end: -1;
+    /* border: 1px solid #000000; */ 
+}
+.input_container div {
+    padding: 1px;
+    gap: 1px;
+    border: 1px solid #000000; 
+    text-align: center;
+    align-items: center;
+}
+.input_content {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr 1fr; 
+    box-sizing: border-box;
+}
+.number_input_label {
+
+    width: 100%;
+    height: 100%;
+    min-width: 10%;
+    min-height: 10%;
+
+    grid-column-start: 1;
+    grid-column-end: 2;
+    grid-row-start: 1;
+    grid-row-end: 2;
+
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    vertical-align: middle;
+    align-items: center;
+
+    background-color: #d8d8d8;
+
+}
+.number_input_value {
+
+    width: 100%;
+    height: 100%;
+    min-width: 10%;
+    min-height: 10%;
+
+    grid-column-start: 1;
+    grid-column-end: 2;
+    grid-row-start: 2;
+    grid-row-end: 3;
+
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    vertical-align: middle;
+    align-items: center;
+
+    background-color: rgb(255, 255, 255);
+}
+#number_input {
+    width: 80%;
+    height: 80%;
+    text-align: center;
+    font-size: 30px
+}
+.button_input_label {
+
+    width: 100%;
+    height: 100%;
+    min-width: 10%;
+    min-height: 10%;
+
+    grid-column-start: 2;
+    grid-column-end: -1;
+    grid-row-start: 1;
+    grid-row-end: 2;
+
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    vertical-align: middle;
+    align-items: center;
+
+    background-color: #d8d8d8;
+}
+.button_input_value {
+
+    width: 100%;
+    height: 100%;
+    min-width: 10%;
+    min-height: 10%;
+
+    grid-column-start: 2;
+    grid-column-end: -1;
+    grid-row-start: 2;
+    grid-row-end: 3;
+
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    vertical-align: middle;
+    align-items: center;
+
+    background-color: rgb(255, 255, 255);
+}
+#button_input_value {
+
+    width: 80%;
+    height: 80%;
+    font-size: 30px;
+    font-weight: bold;
+    border-radius: 20px;
+    background-color: #008b23;
+    color:rgb(255, 255, 255);
+
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+.slider_input_label {
+
+    width: 100%;
+    height: 100%;
+    min-width: 10%;
+    min-height: 10%;
+
+    grid-column-start: 1;
+    grid-column-end: -1;
+    grid-row-start: 3;
+    grid-row-end: 4;
+
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    vertical-align: middle;
+    align-items: center;
+
+    background-color: #d8d8d8;
+}
+.slider_input_value {
+
+    width: 100%;
+    height: 100%;
+    min-width: 10%;
+    min-height: 10%;
+
+    grid-column-start: 1;
+    grid-column-end: -1;
+    grid-row-start: 4;
+    grid-row-end: -1;
+
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    vertical-align: middle;
+    align-items: center;
+
+    -webkit-appearance: none;
+}
+#slider_input {
+    width: 90%;
+
+}
+/* ======================= */
+/* === Nipple Joystick === */
+/* ======================= */
+.joystick_container {
+    grid-column-start: 2;
+    grid-column-end: -1;
+    grid-row-start: 2;
+    grid-row-end: -1;
+
+    position: relative;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    vertical-align: middle;
+    align-items: center;
+
+    border: 1px solid #000000;
+}
+
+.joystick_content {
+    width: 100%;
+    height: 100%;
+
+    box-sizing: border-box;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    vertical-align: middle;
+    align-items: center;
+
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    
+
+}
+
+#nipple_joystick{
+    width: 350px;
+    height: 350px;
+}
