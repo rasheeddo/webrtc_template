@@ -10,7 +10,7 @@
 '''
 import rclpy
 from rclpy.node import Node
-from std_msgs.msg import String, Float32, Int16, Bool
+from std_msgs.msg import String, Float32, Int16, Bool, Int16MultiArray
 from geometry_msgs.msg import Twist
 import socket
 import pickle
@@ -60,6 +60,7 @@ class JsonRos2Converter(Node):
 		'''
 		self.number_pub = self.create_publisher(Float32, "/web/number", 10)
 		self.pwm_cmd_pub = self.create_publisher(Int16, "/web/pwm_cmd", 10)
+		self.servo_cmd_pub = self.create_publisher(Int16MultiArray, "/zmoab/servo_cmd", 10)
 		self.button_state_pub = self.create_publisher(Bool, "/web/button", 10)
 		self.cmd_vel_pub = self.create_publisher(Twist, "/cmd_vel", 10)
 
@@ -135,6 +136,10 @@ class JsonRos2Converter(Node):
 				pwm_cmd_msg = Int16()
 				pwm_cmd_msg.data = int(parse_data['pwm_cmd'])
 				self.pwm_cmd_pub.publish(pwm_cmd_msg)
+
+				servo_cmd_msg = Int16MultiArray()
+				servo_cmd_msg.data = [int(parse_data['pwm_cmd']), 1500]
+				self.servo_cmd_pub.publish(servo_cmd_msg)
 
 			elif not (parse_data.get('button_state') is None):
 				print(parse_data)

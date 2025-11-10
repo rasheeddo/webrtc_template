@@ -19,7 +19,7 @@ var answer;
 var got_answer = false;
 var got_answer_timestamp;
 
-data_channal_created = false
+var data_channal_created = false
 
 const localVideo = document.querySelector('#user-video');
 let video_on = false;
@@ -81,24 +81,24 @@ ws.addEventListener("close", () => {
     Don't need to change the address, because  it will be running on the same machine (robot computer).
 */
 
-// ws_local = new WebSocket("ws://localhost:8888/js_client")
+ws_local = new WebSocket("ws://localhost:8888/js_client")
 
-// ws_local.addEventListener("open", () => {
-//     console.log("Connect with local server")
-// })
+ws_local.addEventListener("open", () => {
+    console.log("Connect with local server")
+})
 
-// ws_local.addEventListener("message", ( message ) => {
-//     // console.log("got msg from local server " + message.data)
-//     if (data_channal_created){
-//         data_channel.send(message.data);
-//     }
-// })
+ws_local.addEventListener("message", ( message ) => {
+    // console.log("got msg from local server " + message.data)
+    if (data_channal_created){
+        data_channel.send(message.data);
+    }
+})
 
-// ws_local.addEventListener('error', (err) => {
-//     console.log(err)
-//     ws_local.close()
-//     refresh_page_now()
-// })
+ws_local.addEventListener('error', (err) => {
+    console.log(err)
+    ws_local.close()
+    refresh_page_now()
+})
 
 
 /////////////////////////////////////////////
